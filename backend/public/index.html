@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning Platform Tester</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <header class="hero">
+    <h1>AI Learning Platform</h1>
+    <p>Express + PostgreSQL + OpenAI testing console</p>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1) Ingest PDF</h2>
+      <form id="ingest-form">
+        <label>PDF</label>
+        <input type="file" id="file" accept="application/pdf" required />
+        <label>Title</label>
+        <input type="text" id="title" required />
+        <label>Subject</label>
+        <input type="text" id="subject" required />
+        <label>Grade</label>
+        <input type="number" id="grade" min="1" max="12" value="1" required />
+        <label>Topic</label>
+        <input type="text" id="topic" />
+        <button type="submit">Upload & Generate</button>
+      </form>
+      <pre id="ingest-output" class="output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>2) Fetch Quiz</h2>
+      <form id="quiz-form">
+        <label>Topic</label>
+        <input type="text" id="quiz-topic" />
+        <label>Difficulty</label>
+        <select id="quiz-difficulty">
+          <option value="">Any</option>
+          <option value="easy">easy</option>
+          <option value="medium">medium</option>
+          <option value="hard">hard</option>
+        </select>
+        <label>Type</label>
+        <select id="quiz-type">
+          <option value="">Any</option>
+          <option value="MCQ">MCQ</option>
+          <option value="TRUE_FALSE">TRUE_FALSE</option>
+          <option value="FILL_BLANK">FILL_BLANK</option>
+        </select>
+        <button type="submit">Load Questions</button>
+      </form>
+      <pre id="quiz-output" class="output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>3) Submit Answer</h2>
+      <form id="answer-form">
+        <label>Student ID</label>
+        <input type="text" id="student-id" required />
+        <label>Question ID</label>
+        <input type="text" id="question-id" required />
+        <label>Selected Answer</label>
+        <input type="text" id="selected-answer" required />
+        <button type="submit">Submit</button>
+      </form>
+      <pre id="answer-output" class="output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>4) Student Performance</h2>
+      <form id="perf-form">
+        <label>Student ID</label>
+        <input type="text" id="perf-student-id" required />
+        <button type="submit">Get Performance</button>
+      </form>
+      <pre id="perf-output" class="output"></pre>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

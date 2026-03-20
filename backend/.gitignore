@@ -1,0 +1,22 @@
+# Node
+node_modules/
+
+# Env / secrets
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python leftovers from old iteration
+.venv/
+__pycache__/
+
+# Build
+coverage/
+dist/

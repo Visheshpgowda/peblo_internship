@@ -1,0 +1,118 @@
+:root {
+  --bg-1: #f7f1e5;
+  --bg-2: #efe3cf;
+  --ink: #102a43;
+  --accent: #d1495b;
+  --accent-2: #00798c;
+  --card: rgba(255, 255, 255, 0.88);
+  --line: rgba(16, 42, 67, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Source Sans 3", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 18% 10%, var(--bg-2), transparent 45%),
+              radial-gradient(circle at 80% 0%, #d9f0ff, transparent 30%),
+              linear-gradient(135deg, var(--bg-1), #fff9ef);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bg-shape {
+  position: fixed;
+  z-index: -1;
+  filter: blur(40px);
+  opacity: 0.4;
+}
+
+.bg-shape-a {
+  width: 280px;
+  height: 280px;
+  border-radius: 40% 60% 70% 30% / 45% 35% 65% 55%;
+  background: #ff8fab;
+  top: -70px;
+  left: -60px;
+}
+
+.bg-shape-b {
+  width: 340px;
+  height: 340px;
+  border-radius: 59% 41% 36% 64% / 39% 61% 39% 61%;
+  background: #73d2de;
+  right: -80px;
+  bottom: -100px;
+}
+
+.hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 44px 20px 16px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+}
+
+.grid {
+  max-width: 1080px;
+  margin: 0 auto 36px;
+  padding: 8px 20px 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 12px 34px rgba(16, 42, 67, 0.08);
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+form { display: flex; flex-direction: column; gap: 8px; }
+label { font-weight: 600; font-size: 0.95rem; }
+input, select, button { font: inherit; border-radius: 10px; }
+
+input, select {
+  border: 1px solid var(--line);
+  padding: 10px;
+  background: #fff;
+}
+
+button {
+  margin-top: 8px;
+  border: none;
+  padding: 10px 14px;
+  color: #fff;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.output {
+  margin: 12px 0 0;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 10px;
+  min-height: 90px;
+  max-height: 250px;
+  overflow: auto;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}
